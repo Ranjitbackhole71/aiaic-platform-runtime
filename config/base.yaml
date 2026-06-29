@@ -1,0 +1,65 @@
+platform:
+  name: AIAIC Platform
+  version: "1.0.0"
+  environment: development
+  debug: false
+
+runtime:
+  max_workers: 4
+  shutdown_timeout: 30
+  health_check_interval: 30
+  metrics_enabled: true
+  log_level: INFO
+
+services:
+  gateway:
+    enabled: true
+    port: 8000
+    host: "0.0.0.0"
+    health_check_path: /platform/health
+  core:
+    enabled: true
+    port: 3000
+    host: "0.0.0.0"
+    health_check_path: /health
+  sarathi:
+    enabled: true
+    port: 3001
+    host: "0.0.0.0"
+    health_check_path: /health
+  bridge:
+    enabled: true
+    port: 3002
+    host: "0.0.0.0"
+    health_check_path: /health
+  execution:
+    enabled: true
+    port: 3003
+    host: "0.0.0.0"
+    health_check_path: /health
+  bucket:
+    enabled: true
+    port: 3004
+    host: "0.0.0.0"
+    health_check_path: /health
+
+observability:
+  metrics:
+    enabled: true
+    port: 9090
+    path: /metrics
+  logging:
+    level: INFO
+    format: json
+    output: stdout
+  health:
+    aggregation_enabled: true
+    check_interval: 30
+
+workers:
+  max_concurrent: 10
+  task_timeout: 300
+  retry_policy:
+    max_retries: 3
+    backoff_factor: 2.0
+    max_delay: 60.0
